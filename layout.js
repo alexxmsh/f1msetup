@@ -68,7 +68,7 @@ function panel(suffix, number) {
       </div>
       <button id="button-${key}" class="choice" data-judgment="u" data-label="${label}">Unknown</button></div>`
   }).join('')
-  return `<section aria-label="Pilota ${number}">
+  return `<section data-nosnippet aria-label="Pilota ${number}">
     <h1>Pilota ${number}</h1>
     <h2>Assetto <button id="preset-button${suffix}">Ripristina preset</button></h2>
     ${sliders}

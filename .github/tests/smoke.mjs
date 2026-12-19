@@ -5,6 +5,14 @@ import path from 'node:path'
 import assert from 'node:assert/strict'
 const root=path.resolve(process.argv[2]||'.')
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2','.ico':'image/x-icon'}
+const html=await readFile(path.join(root,'index.html'),'utf8')
+const metadata=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
+assert.equal(metadata['@type'],'WebApplication')
+assert.equal(metadata.offers.price,0)
+assert.equal(metadata.url,'https://alexxmsh.github.io/f1msetup/')
+assert.equal(metadata.softwareVersion,html.match(/F1M24 Setup · v([^<]+)<\/div>/)[1])
+assert.match(html,/<title>F1 Manager 2024 Setup Calculator \| F1M24 Setup<\/title>/)
+assert.match(html,/<link rel="canonical" href="https:\/\/alexxmsh.github.io\/f1msetup\/">/)
 const manifest=JSON.parse(await readFile(path.join(root,'manifest.json'),'utf8'))
 const worker=await readFile(path.join(root,'service-worker.js'),'utf8')
 const assets=JSON.parse(worker.match(/const assets = (\[[\s\S]*?\])/)[1])

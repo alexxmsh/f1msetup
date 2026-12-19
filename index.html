@@ -1,27 +1,69 @@
 <!doctype html>
 <html lang="it">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101b22">
 <meta name="google-site-verification" content="acUbCySgBV6ROrqo6hRMAckYKmFGFOHjrS2-zeWjBqE">
-<meta name="description" content="Find a setup for both drivers in F1 Manager 2024 using circuit presets and practice feedback. Free to use and available offline.">
+<meta name="description" content="Find the optimal car setup for every circuit in F1 Manager 2024. Free calculator for both drivers, available offline and in 10 languages.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:title" content="F1M24 Setup">
-<meta property="og:description" content="Free, offline-ready setup calculator for both drivers in F1 Manager 2024.">
+<meta property="og:title" content="F1 Manager 2024 Setup Calculator | F1M24 Setup">
+<meta property="og:site_name" content="F1M24 Setup">
+<meta property="og:description" content="Find the optimal car setup for every circuit in F1 Manager 2024. Free calculator for both drivers, available offline and in 10 languages.">
 <meta property="og:url" content="https://alexxmsh.github.io/f1msetup/">
 <meta property="og:image" content="https://alexxmsh.github.io/f1msetup/screenshot-landscape.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="F1M24 Setup calculator showing both drivers, setup sliders and feedback.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://alexxmsh.github.io/f1msetup/">
-<title>F1M 24 · Setup</title>
+<title>F1 Manager 2024 Setup Calculator | F1M24 Setup</title>
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" sizes="16x16" href="icon-16.png">
 <link rel="icon" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://alexxmsh.github.io/f1msetup/#app",
+  "name": "F1M24 Setup",
+  "alternateName": "F1 Manager 2024 Setup Calculator",
+  "url": "https://alexxmsh.github.io/f1msetup/",
+  "description": "Find the optimal car setup for every circuit in F1 Manager 2024. Free calculator for both drivers, available offline and in 10 languages.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript and a modern web browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "EUR"
+  },
+  "image": "https://alexxmsh.github.io/f1msetup/icon-512.png",
+  "screenshot": "https://alexxmsh.github.io/f1msetup/screenshot-landscape.png",
+  "softwareVersion": "2.0.2",
+  "inLanguage": [
+    "en",
+    "it",
+    "de",
+    "es",
+    "ru",
+    "pt",
+    "fr",
+    "nl",
+    "pl",
+    "ja"
+  ]
+}
+</script>
+</head>
+<body>
 <header>
   <div class="brand" role="img" aria-label="F1M 24 Setup">
     <svg class="car" viewBox="0 0 284 180"><use href="brand.svg#car"/></svg>
@@ -68,7 +110,7 @@
   <p>This is an unofficial website and is not affiliated with Formula One Licensing B.V. All F1-related trademarks are the property of their respective owners.</p>
 </footer>
   <p class="privacy-link"><a id="privacy-link" href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a></p>
-  <div id="app-version" dir="ltr">F1M24 Setup · v2.0.1</div>
+  <div data-nosnippet id="app-version" dir="ltr">F1M24 Setup · v2.0.2</div>
   <p id="update-notice" hidden role="status"></p>
 </dialog>
 <dialog id="rename" aria-labelledby="rename-title">
@@ -80,6 +122,7 @@
 </dialog>
 <nav aria-label="Pilota"><button aria-pressed="true">Pilota 1</button><button aria-pressed="false">Pilota 2</button></nav>
 <p id="storage-warning" hidden role="alert">Salvataggio locale non disponibile.</p>
+<noscript><p>F1M24 Setup is a free setup calculator for F1 Manager 2024. Enable JavaScript to calculate setups for both drivers using practice feedback.</p></noscript>
 <main></main>
 
 <script src="presets.js"></script>
@@ -94,9 +137,5 @@
 <script src="settings.js"></script>
 <script src="pwa.js"></script>
 <script src="analytics.js"></script>
+</body>
 </html>
-
-
-
-
-
