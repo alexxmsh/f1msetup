@@ -16,5 +16,6 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright-core@1.58.2
-      - run: npx playwright-core install --with-deps chromium
+      - run: google-chrome --version
       - run: node .github/tests/smoke.mjs .
+

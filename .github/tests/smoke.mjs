@@ -29,7 +29,7 @@ const server=createServer(async(req,res)=>{
 })
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
 const origin='http://127.0.0.1:'+server.address().port
-const browser=await chromium.launch(process.env.CI?{}:{channel:'chrome'})
+const browser=await chromium.launch({channel:'chrome'})
 try{
  const ctx=await browser.newContext({locale:'de-DE',viewport:{width:390,height:844},hasTouch:true})
  const p=await ctx.newPage()
@@ -60,4 +60,5 @@ try{
  assert.deepEqual(errors,[])
  console.log('Manifest, app identity, icons, language, both drivers, offline and privacy OK')
 }finally{await browser.close();server.close()}
+
 
