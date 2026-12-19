@@ -1,39 +1,39 @@
 {
   "name": "F1 Manager 2024 Setup Calculator",
   "short_name": "F1M24 Setup",
-  "start_url": "index.html",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#1c1c29",
-  "theme_color": "#1c1c29",
+  "background_color": "#101b22",
+  "theme_color": "#101b22",
   "icons": [
     {
-      "src": "assets/ico192_maskable.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
-      "src": "assets/ico192_maskable.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     },
     {
-      "src": "assets/ico512_maskable.png",
+      "src": "icon-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "maskable"
     }
   ],
   "screenshots": [
     {
-      "src": "assets/screenshot_land.png",
+      "src": "screenshot-landscape.png",
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide"
     },
     {
-      "src": "assets/screenshot_port.png",
+      "src": "screenshot-portrait.png",
       "sizes": "720x1280",
       "type": "image/png",
       "form_factor": "narrow"
