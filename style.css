@@ -572,3 +572,8 @@ nav button+button {--accent:#ffab64}
   }
 }
 
+
+.privacy-link {text-align:center;margin:10px 0 0;font-size:12px}
+.privacy-link a {color:var(--blue)}
+#update-notice {margin:8px 0 0;color:var(--muted);font-size:12px;text-align:center;min-height:0;display:block}
+#update-notice[hidden] {display:none}

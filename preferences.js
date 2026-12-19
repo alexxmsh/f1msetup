@@ -108,7 +108,23 @@ function updateFooter(locale) {
   siteFooter.lastElementChild.textContent = notice
 }
 
+const auxiliaryCopy = {
+  en:['Privacy policy','Update ready. Close all app windows and reopen.'],
+  it:['Informativa sulla privacy','Aggiornamento pronto. Chiudi tutte le finestre dell’app e riaprila.'],
+  de:['Datenschutzerklärung','Update verfügbar. Alle App-Fenster schließen und erneut öffnen.'],
+  es:['Política de privacidad','Actualización lista. Cierra todas las ventanas de la app y vuelve a abrirla.'],
+  fr:['Politique de confidentialité','Mise à jour prête. Fermez toutes les fenêtres et rouvrez l’application.'],
+  pt:['Política de privacidade','Atualização pronta. Feche todas as janelas do app e abra novamente.'],
+  nl:['Privacybeleid','Update gereed. Sluit alle appvensters en open de app opnieuw.'],
+  pl:['Polityka prywatności','Aktualizacja gotowa. Zamknij wszystkie okna i otwórz aplikację ponownie.'],
+  ru:['Политика конфиденциальности','Обновление готово. Закройте все окна и откройте приложение снова.'],
+  ja:['プライバシーポリシー','更新の準備ができました。アプリの全ウィンドウを閉じて開き直してください。']
+}
+
 function updateLanguage() {
+  const [privacy, update] = auxiliaryCopy[language.value] || auxiliaryCopy.en
+  document.getElementById('privacy-link').textContent = privacy
+  document.getElementById('update-notice').textContent = update
   updateFooter(language.value)
   const {controls,panel,labels,scores,status} = translations[language.value]
   document.documentElement.lang = language.value

@@ -1,7 +1,7 @@
 {
   "name": "F1 Manager 2024 Setup Calculator",
   "short_name": "F1M24 Setup",
-  "id": "./index.html",
+  "id": "/index.html",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -30,13 +30,21 @@
       "src": "screenshot-landscape.png",
       "sizes": "1280x720",
       "type": "image/png",
-      "form_factor": "wide"
+      "form_factor": "wide",
+      "label": "Two drivers on desktop or tablet"
     },
     {
       "src": "screenshot-portrait.png",
       "sizes": "720x1280",
       "type": "image/png",
-      "form_factor": "narrow"
+      "form_factor": "narrow",
+      "label": "Setup and feedback on a mobile device"
     }
-  ]
+  ],
+  "description": "Free setup calculator for F1 Manager 2024. Find the optimal setup for both drivers using practice feedback, even offline.",
+  "categories": [
+    "utilities",
+    "games"
+  ],
+  "orientation": "any"
 }

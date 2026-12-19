@@ -14,11 +14,11 @@ Hold a driver name to rename it. Open Settings to change the language or theme. 
 
 ## Install and update
 
-Open the calculator online first. Use the browser's install option if available. After the first successful download the calculator works offline. To pick up an update, visit online, close all calculator tabs and app windows, then reopen.
+Open the calculator online first. Use the browser's install option if available. After the first successful download the calculator works offline. To pick up an update, visit online, close all calculator tabs and app windows, then reopen. Settings displays a notice when a newer build is waiting to activate.
 
 ## Data
 
-Sessions and preferences are stored locally. Clearing site data removes them. The public site uses Umami for usage statistics, including circuit selection, driver slot, language and theme. Custom driver names are excluded. Local previews do not load Umami.
+Sessions and preferences are stored locally. Clearing site data removes them. The public site uses Umami for usage statistics, including circuit selection, driver slot, language and theme. Custom driver names are excluded. Local previews do not load Umami. See the [privacy policy](https://alexxmsh.github.io/f1msetup/privacy.html) for the details.
 
 ## Hosting
 
