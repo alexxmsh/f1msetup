@@ -1,4 +1,4 @@
-# F1M24 Setup
+# F1M24 Setup & Upgrades
 
 [Open the calculator](https://alexxmsh.github.io/f1msetup/)
 
@@ -12,6 +12,11 @@ A free, unofficial setup calculator for F1 Manager 2024. The calculations run on
 
 Hold a driver name to rename it. Open Settings to change the language or theme. On a narrow landscape screen, select a driver in the top bar to see setup and feedback side by side.
 
+## Upgrades
+Select the logo to switch between Setup and [Upgrades](https://alexxmsh.github.io/f1msetup/development.html). Enter your investment budget, available engineers, design slots, CFD and wind tunnel hours, then set the grid positions and strategy. Estimates depend on the reference profile. Customization is optional. Design times exclude manufacturing.
+
+The two tools share language and theme settings. Development inputs stay in the browser. Upgrades reports usage events, not game data, to Umami on the public site.
+
 ## Install and update
 
 Open the calculator online first. Use the browser's install option if available. After the first successful download the calculator works offline. To pick up an update, visit online, close all calculator tabs and app windows, then reopen. Settings displays a notice when a newer build is waiting to activate.
@@ -23,5 +28,7 @@ Sessions and preferences are stored locally. Clearing site data removes them. Th
 ## Hosting
 
 Serve this directory as a static site over HTTPS or localhost. Keep service-worker.js alongside index.html. The offline cache is generated at release time and must be rebuilt when changing app files.
+
+Upgrades uses the unmodified browser bundle from [glpk.js 5.0.0](https://www.npmjs.com/package/glpk.js/v/5.0.0) (dist/index.js), including its embedded solver. See [upstream sources and build instructions](https://github.com/jvail/glpk.js), the [GLPK license](upgrades/vendor/GLPK-LICENSE), [authors](upgrades/vendor/GLPK-AUTHORS.md) and [pako license](upgrades/vendor/PAKO-LICENSE). Game screenshots belong to their respective owners.
 
 See [LICENSE](LICENSE) for GPL v3 terms. Third-party assets retain their respective licenses.

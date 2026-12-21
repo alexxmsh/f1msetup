@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta name="application-version" content="2.1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#101b22">
+  <meta name="description" content="Ottimizzatore locale dei progetti di sviluppo per F1 Manager 2024.">
+  <title>F1M24 Upgrades</title>
+  <link rel="icon" href="icon-32.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="upgrades/style.css">
+<script>try{const t=JSON.parse(localStorage.getItem('f1msetup.preferences'))?.theme;if(t==='light'||(t==='system'&&matchMedia('(prefers-color-scheme:light)').matches)){if(location.pathname.endsWith('development.html'))document.documentElement.dataset.theme='light';else document.documentElement.classList.add('light')}}catch{}</script><link rel="stylesheet" href="suite.css">
+<script src="suite.js" defer></script><meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical" href="https://alexxmsh.github.io/f1msetup/development.html">
+</head>
+<body data-tool="Upgrades">
+  <a class="skip-link" href="#workspace">Vai al contenuto</a>
+  <header class="app-header">
+    <div class="header-inner">
+  <button id="suite-switch" type="button" aria-controls="suite-list" aria-expanded="false" translate="no">
+<svg class="machine" aria-hidden="true" viewBox="0 0 284 180"><use href="brand.svg#car"/></svg>
+<span class="suite-label"><svg aria-hidden="true" viewBox="0 0 134 24"><use href="brand.svg#word"/></svg><span><i>U</i><i>P</i><i>G</i><i>R</i><i>A</i><i>D</i><i>E</i><i>S</i></span></span>
+<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<div id="suite-list" translate="no" inert>
+<a href="index.html" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6m-5 0v6"/></svg>SETUP</a>
+<a href="development.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 15l6-6 4 4 7-9m-6 0h6v6"/></svg>UPGRADES</a>
+</div>
+    <div class="header-tools">
+  <div id="period-panel" class="period-panel" hidden></div>
+    <button id="options" aria-label="Impostazioni">
+      <svg viewBox="0 0 24 24"><path d="M9.5 2h5l.6 2.6 1.8 1 2.6-.7 2.4 4.2-2 1.9v2l2 1.9-2.4 4.2-2.6-.7-1.8 1-.6 2.6h-5l-.6-2.6-1.8-1-2.6.7-2.4-4.2 2-1.9v-2l-2-1.9 2.4-4.2 2.6.7 1.8-1z"/><circle cx="12" cy="12" r="3.5"/></svg>
+    </button>
+  </div>
+  </div>
+  </header>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog"><button aria-label="Chiudi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6L18 18M6 18L18 6"/></svg></button><h2 id="settings-title">Impostazioni</h2></form>
+    <label class="setting"><span>Lingua</span><select id="language" translate="no"></select></label>
+    <div class="setting"><span>Tema</span><button id="theme-toggle" aria-expanded="false" aria-controls="theme-list"></button>
+    <div id="theme-list" inert><button data-theme-choice="dark" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 3A9 9 0 1 0 20 14Z"/></svg>Scuro</button><button data-theme-choice="light" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M5 19l1-1M18 6l1-1"/></svg>Chiaro</button><button data-theme-choice="system" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4H21V17H3ZM12 17V21M8 21H16"/></svg>Sistema</button></div></div>
+    <button id="preferences-profile" data-advanced>Personalizzazione avanzata</button>
+    <div class="page-footer">F1M24 · Calcolatore non ufficiale · Dati salvati sul dispositivo</div>
+  </dialog>
+  <div class="app-shell">
+    <div id="storage-warning" class="storage-warning" role="status" hidden></div>
+
+    <nav id="stepper" class="stepper" aria-label="Fasi di sviluppo"></nav>
+    <main id="layout" class="layout">
+      <div id="workspace" class="workspace" tabindex="-1">
+        <section class="loading-panel">
+          <div class="spinner" aria-hidden="true"></div>
+          <h1>Carico il modello di sviluppo</h1>
+          <p>Preparazione del motore locale…</p>
+        </section>
+      </div>
+      <aside id="summary" class="summary" aria-label="Riepilogo configurazione"></aside>
+    </main>
+    <div id="actions" class="actions"></div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="upgrades/src/ui.mjs"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'}).catch(console.warn)</script><script src="analytics.js"></script>
+</body>
+</html>

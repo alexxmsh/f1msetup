@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="theme-color" content="#101b22">
 <meta name="google-site-verification" content="acUbCySgBV6ROrqo6hRMAckYKmFGFOHjrS2-zeWjBqE">
 <meta name="description" content="Find the optimal car setup for every circuit in F1 Manager 2024. Free calculator for both drivers, available offline and in 10 languages.">
@@ -47,7 +47,7 @@
   },
   "image": "https://alexxmsh.github.io/f1msetup/icon-512.png",
   "screenshot": "https://alexxmsh.github.io/f1msetup/screenshot-landscape.png",
-  "softwareVersion": "2.0.2",
+  "softwareVersion": "2.1.0",
   "inLanguage": [
     "en",
     "it",
@@ -62,16 +62,19 @@
   ]
 }
 </script>
-</head>
-<body>
+<script>try{const t=JSON.parse(localStorage.getItem('f1msetup.preferences'))?.theme;if(t==='light'||(t==='system'&&matchMedia('(prefers-color-scheme:light)').matches)){if(location.pathname.endsWith('development.html'))document.documentElement.dataset.theme='light';else document.documentElement.classList.add('light')}}catch{}</script><link rel="stylesheet" href="suite.css">
+<script src="suite.js" defer></script></head>
+<body data-tool="Setup">
 <header>
-  <div class="brand" role="img" aria-label="F1M 24 Setup">
-    <svg class="car" viewBox="0 0 284 180"><use href="brand.svg#car"/></svg>
-    <div>
-      <svg viewBox="0 0 134 24"><use href="brand.svg#word"/></svg>
-      <span>SETUP</span>
-    </div>
-  </div>
+  <button id="suite-switch" type="button" aria-controls="suite-list" aria-expanded="false" translate="no">
+<svg class="machine" aria-hidden="true" viewBox="0 0 284 180"><use href="brand.svg#car"/></svg>
+<span class="suite-label"><svg aria-hidden="true" viewBox="0 0 134 24"><use href="brand.svg#word"/></svg><span><i>S</i><i>E</i><i>T</i><i>U</i><i>P</i></span></span>
+<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<div id="suite-list" translate="no" inert>
+<a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6m-5 0v6"/></svg>SETUP</a>
+<a href="development.html" ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 15l6-6 4 4 7-9m-6 0h6v6"/></svg>UPGRADES</a>
+</div>
   <div class="track">
     <div class="circuit">
       <div class="circuit-window" aria-hidden="true">
@@ -110,7 +113,7 @@
   <p>This is an unofficial website and is not affiliated with Formula One Licensing B.V. All F1-related trademarks are the property of their respective owners.</p>
 </footer>
   <p class="privacy-link"><a id="privacy-link" href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a></p>
-  <div data-nosnippet id="app-version" dir="ltr">F1M24 Setup · v2.0.2</div>
+  <div data-nosnippet id="app-version" dir="ltr">F1M24 Setup &amp; Upgrades · v2.1.0</div>
   <p id="update-notice" hidden role="status"></p>
 </dialog>
 <dialog id="rename" aria-labelledby="rename-title">
@@ -136,6 +139,7 @@
 <script src="preferences.js"></script>
 <script src="settings.js"></script>
 <script src="pwa.js"></script>
+
 <script src="analytics.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
-  "name": "F1 Manager 2024 Setup Calculator",
-  "short_name": "F1M24 Setup",
+  "name": "F1M24 Setup & Upgrades",
+  "short_name": "F1M24",
   "id": "/index.html",
   "start_url": "./index.html",
   "scope": "./",
@@ -41,7 +41,7 @@
       "label": "Setup and feedback on a mobile device"
     }
   ],
-  "description": "Free setup calculator for F1 Manager 2024. Find the optimal setup for both drivers using practice feedback, even offline.",
+  "description": "Plan car upgrades and find setups for both drivers in F1 Manager 2024. Works offline after installation.",
   "categories": [
     "utilities",
     "games"
