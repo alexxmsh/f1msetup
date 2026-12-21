@@ -1,72 +1,306 @@
-import {chromium} from 'playwright-core'
-import {createServer} from 'node:http'
-import {readFile} from 'node:fs/promises'
+
+import { chromium } from 'playwright-core'
+import { createServer } from 'node:http'
+import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import assert from 'node:assert/strict'
-const root=path.resolve(process.argv[2]||'.')
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2','.ico':'image/x-icon'}
-const html=await readFile(path.join(root,'index.html'),'utf8')
-const metadata=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
-assert.equal(metadata['@type'],'WebApplication')
-assert.equal(metadata.offers.price,0)
-assert.equal(metadata.url,'https://alexxmsh.github.io/f1msetup/')
-assert.equal(metadata.softwareVersion,html.match(/F1M24 Setup · v([^<]+)<\/div>/)[1])
-assert.match(html,/<title>F1 Manager 2024 Setup Calculator \| F1M24 Setup<\/title>/)
-assert.match(html,/<link rel="canonical" href="https:\/\/alexxmsh.github.io\/f1msetup\/">/)
-const manifest=JSON.parse(await readFile(path.join(root,'manifest.json'),'utf8'))
-const worker=await readFile(path.join(root,'service-worker.js'),'utf8')
-const assets=JSON.parse(worker.match(/const assets = (\[[\s\S]*?\])/)[1])
-for(const asset of assets) assert.ok((await readFile(path.join(root,asset))).length,asset)
-for(const item of [...manifest.icons,...manifest.screenshots]){
- const data=await readFile(path.join(root,item.src))
- assert.equal(data.readUInt32BE(16)+'x'+data.readUInt32BE(20),item.sizes)
- assert.ok(assets.includes(item.src))
+
+const root = path.resolve(process.argv[2] || '.')
+
+const types = {
+    '.html': 'text/html',
+    '.js': 'text/javascript',
+    '.mjs': 'text/javascript',
+    '.webp': 'image/webp',
+    '.css': 'text/css',
+    '.json': 'application/json',
+    '.png': 'image/png',
+    '.svg': 'image/svg+xml',
+    '.woff2': 'font/woff2',
+    '.ico': 'image/x-icon'
 }
-let simulateUpdate=false
-const server=createServer(async(req,res)=>{
- try{
-  const pathname=new URL(req.url,'http://localhost').pathname
-  if(!pathname.startsWith('/f1msetup/'))throw Error('Not found')
-  const file=path.resolve(root,pathname.slice('/f1msetup/'.length)||'index.html')
-  if(!file.startsWith(root+path.sep))throw Error('Not found')
-  res.setHeader('content-type',types[path.extname(file)]||'application/octet-stream')
-  if(simulateUpdate && path.basename(file)==='service-worker.js'){
-   res.end(worker.replace(/const cacheName = prefix \+ "([^"]+)"/,'const cacheName = prefix + "$1-test-update"'))
-  }else res.end(await readFile(file))
- }catch{res.statusCode=404;res.end()}
+
+// HTML and JSON-LD metadata
+const html = await readFile(
+    path.join(root, 'index.html'),
+    'utf8'
+)
+
+const metadataMatch = html.match(
+    /<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i
+)
+
+assert.ok(metadataMatch, 'Missing JSON-LD metadata')
+
+const metadata = JSON.parse(metadataMatch[1])
+
+assert.equal(metadata['@type'], 'WebApplication')
+assert.equal(metadata.offers.price, 0)
+assert.equal(metadata.url, 'https://alexxmsh.github.io/f1msetup/')
+
+// Application version
+const versionElement = html.match(
+    /<div\b[^>]*\bid\s*=\s*["']app-version["'][^>]*>([\s\S]*?)<\/div>/i
+)
+
+assert.ok(
+    versionElement,
+    'Missing #app-version in index.html'
+)
+
+const versionText = versionElement[1]
+    .replace(/<[^>]*>/g, ' ')
+    .trim()
+
+const version = versionText.match(
+    /\bv\s*(\d+(?:\.\d+)+)\b/i
+)
+
+assert.ok(
+    version,
+    'Missing application version in #app-version'
+)
+
+assert.equal(
+    metadata.softwareVersion,
+    version[1],
+    'Application version does not match JSON-LD metadata'
+)
+
+console.log(`Application version ${version[1]} OK`)
+
+// SEO validation
+assert.match(
+    html,
+    /<title>F1 Manager 2024 Setup Calculator \| F1M24 Setup<\/title>/
+)
+
+assert.match(
+    html,
+    /<link rel="canonical" href="https:\/\/alexxmsh.github.io\/f1msetup\/">/
+)
+
+// Manifest and service worker
+const manifest = JSON.parse(
+    await readFile(path.join(root, 'manifest.json'), 'utf8')
+)
+
+const worker = await readFile(
+    path.join(root, 'service-worker.js'),
+    'utf8'
+)
+
+const assetsMatch = worker.match(
+    /const\s+assets\s*=\s*(\[[\s\S]*?\])/
+)
+
+assert.ok(
+    assetsMatch,
+    'Missing assets array in service-worker.js'
+)
+
+const assets = JSON.parse(assetsMatch[1])
+
+for (const asset of assets) {
+    assert.ok(
+        (await readFile(path.join(root, asset))).length,
+        asset
+    )
+}
+
+// Manifest icons and screenshots
+for (const item of [...manifest.icons, ...manifest.screenshots]) {
+    const data = await readFile(path.join(root, item.src))
+
+    assert.equal(
+        data.readUInt32BE(16) + 'x' + data.readUInt32BE(20),
+        item.sizes,
+        `Invalid image dimensions: ${item.src}`
+    )
+
+    assert.ok(
+        assets.includes(item.src),
+        `Asset not cached: ${item.src}`
+    )
+}
+
+// Local HTTP server
+let simulateUpdate = false
+
+const server = createServer(async (req, res) => {
+    try {
+        const pathname = new URL(
+            req.url,
+            'http://localhost'
+        ).pathname
+
+        if (!pathname.startsWith('/f1msetup/')) {
+            throw Error('Not found')
+        }
+
+        const file = path.resolve(
+            root,
+            pathname.slice('/f1msetup/'.length) || 'index.html'
+        )
+
+        if (!file.startsWith(root + path.sep)) {
+            throw Error('Not found')
+        }
+
+        res.setHeader(
+            'content-type',
+            types[path.extname(file)] || 'application/octet-stream'
+        )
+
+        if (
+            simulateUpdate &&
+            path.basename(file) === 'service-worker.js'
+        ) {
+            res.end(
+                worker.replace(
+                    /const cacheName = prefix \+ "([^"]+)"/,
+                    'const cacheName = prefix + "$1-test-update"'
+                )
+            )
+        } else {
+            res.end(await readFile(file))
+        }
+    } catch {
+        res.statusCode = 404
+        res.end()
+    }
 })
-await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
-const origin='http://127.0.0.1:'+server.address().port
-const browser=await chromium.launch({channel:'chrome'})
-try{
- const ctx=await browser.newContext({locale:'de-DE',viewport:{width:390,height:844},hasTouch:true})
- const p=await ctx.newPage()
- const errors=[]
- p.on('pageerror',e=>errors.push(e.message))
- await p.goto(origin+'/f1msetup/')
- await p.waitForFunction(()=>navigator.serviceWorker.controller)
- const cdp=await ctx.newCDPSession(p)
- const {appId}=await cdp.send('Page.getAppId')
- assert.equal(appId,origin+'/index.html')
- assert.equal(await p.inputValue('#language'),'de')
- await p.selectOption('#preset-select',{index:1})
- await p.evaluate(()=>{for(const d of drivers){d.feedbackButtons.forEach((v,i)=>d.setJudgment(v,'ggggo'[i]));d.calcBtn.click()}})
- assert.deepEqual(await p.evaluate(()=>drivers.map(d=>d.validCount)),[49,49])
- const cacheCount=await p.evaluate(async()=>{const c=await caches.open((await caches.keys())[0]);return (await c.keys()).length})
- assert.equal(cacheCount,assets.length)
- await ctx.setOffline(true)
- await p.reload()
- assert.deepEqual(await p.evaluate(()=>drivers.map(d=>d.validCount)),[49,49])
- await p.goto(origin+'/f1msetup/privacy.html')
- assert.match(await p.title(),/Privacy policy/)
- await ctx.setOffline(false)
- await p.goto(origin+'/f1msetup/')
- simulateUpdate=true
- await p.evaluate(async()=>{const registration=await navigator.serviceWorker.ready;await registration.update()})
- await p.waitForFunction(()=>!document.getElementById('update-notice').hidden)
- assert.match(await p.locator('#update-notice').textContent(),/Update verfügbar/)
- assert.deepEqual(errors,[])
- console.log('Manifest, app identity, icons, language, both drivers, offline and privacy OK')
-}finally{await browser.close();server.close()}
 
+await new Promise(resolve =>
+    server.listen(0, '127.0.0.1', resolve)
+)
 
+const origin = 'http://127.0.0.1:' + server.address().port
+
+let browser
+
+try {
+    browser = await chromium.launch({
+        channel: 'chrome'
+    })
+
+    const ctx = await browser.newContext({
+        locale: 'de-DE',
+        viewport: {
+            width: 390,
+            height: 844
+        },
+        hasTouch: true
+    })
+
+    const p = await ctx.newPage()
+    const errors = []
+
+    p.on('pageerror', e => errors.push(e.message))
+
+    // Application loading
+    await p.goto(origin + '/f1msetup/')
+
+    await p.waitForFunction(
+        () => navigator.serviceWorker.controller
+    )
+
+    // PWA identity
+    const cdp = await ctx.newCDPSession(p)
+    const { appId } = await cdp.send('Page.getAppId')
+
+    assert.equal(appId, origin + '/index.html')
+
+    // Automatic language detection
+    assert.equal(await p.inputValue('#language'), 'de')
+
+    // Setup calculator
+    await p.selectOption('#preset-select', { index: 1 })
+
+    await p.evaluate(() => {
+        for (const d of drivers) {
+            d.feedbackButtons.forEach((v, i) =>
+                d.setJudgment(v, 'ggggo'[i])
+            )
+
+            d.calcBtn.click()
+        }
+    })
+
+    assert.deepEqual(
+        await p.evaluate(() => drivers.map(d => d.validCount)),
+        [49, 49]
+    )
+
+    // Cache validation
+    const cacheCount = await p.evaluate(async () => {
+        const c = await caches.open((await caches.keys())[0])
+        return (await c.keys()).length
+    })
+
+    assert.equal(cacheCount, assets.length)
+
+    // Offline functionality
+    await ctx.setOffline(true)
+    await p.reload()
+
+    assert.deepEqual(
+        await p.evaluate(() => drivers.map(d => d.validCount)),
+        [49, 49]
+    )
+
+    // Offline Upgrades calculator
+    await p.goto(origin + '/f1msetup/development.html')
+    await p.waitForSelector('#field-budget')
+
+    for (let i = 0; i < 3; i++) {
+        await p.click('[data-action=next]')
+    }
+
+    await p.waitForSelector('.results-stage')
+
+    // Offline privacy policy
+    await p.goto(origin + '/f1msetup/privacy.html')
+
+    assert.match(await p.title(), /Privacy policy/)
+
+    // Service worker update
+    await ctx.setOffline(false)
+    await p.goto(origin + '/f1msetup/')
+
+    simulateUpdate = true
+
+    await p.evaluate(async () => {
+        const registration = await navigator.serviceWorker.ready
+        await registration.update()
+    })
+
+    await p.waitForFunction(
+        () => !document.getElementById('update-notice').hidden
+    )
+
+    assert.match(
+        await p.locator('#update-notice').textContent(),
+        /Update verfügbar/
+    )
+
+    // JavaScript runtime errors
+    assert.deepEqual(
+        errors,
+        [],
+        'Unexpected JavaScript runtime errors'
+    )
+
+    console.log(
+        'Manifest, app identity, icons, language, both drivers, offline Upgrades calculation and privacy OK'
+    )
+
+} finally {
+    try {
+        if (browser) {
+            await browser.close()
+        }
+    } finally {
+        server.close()
+    }
+}
