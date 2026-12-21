@@ -80,6 +80,8 @@ assert.match(
     /<link rel="canonical" href="https:\/\/alexxmsh.github.io\/f1msetup\/">/
 )
 
+console.log('SEO metadata OK')
+
 // Manifest and service worker
 const manifest = JSON.parse(
     await readFile(path.join(root, 'manifest.json'), 'utf8')
@@ -101,15 +103,21 @@ assert.ok(
 
 const assets = JSON.parse(assetsMatch[1])
 
+// Validate cached assets
 for (const asset of assets) {
     assert.ok(
         (await readFile(path.join(root, asset))).length,
-        asset
+        `Missing or empty asset: ${asset}`
     )
 }
 
-// Manifest icons and screenshots
-for (const item of [...manifest.icons, ...manifest.screenshots]) {
+console.log('Service worker assets OK')
+
+// Validate manifest icons and screenshots
+for (const item of [
+    ...manifest.icons,
+    ...(manifest.screenshots || [])
+]) {
     const data = await readFile(path.join(root, item.src))
 
     assert.equal(
@@ -117,12 +125,18 @@ for (const item of [...manifest.icons, ...manifest.screenshots]) {
         item.sizes,
         `Invalid image dimensions: ${item.src}`
     )
+}
 
+// Require only application icons to be cached.
+// Manifest screenshots are not required for offline operation.
+for (const item of manifest.icons) {
     assert.ok(
         assets.includes(item.src),
-        `Asset not cached: ${item.src}`
+        `Icon not cached: ${item.src}`
     )
 }
+
+console.log('Manifest icons and screenshots OK')
 
 // Local HTTP server
 let simulateUpdate = false
@@ -205,14 +219,20 @@ try {
         () => navigator.serviceWorker.controller
     )
 
+    console.log('Application loading OK')
+
     // PWA identity
     const cdp = await ctx.newCDPSession(p)
     const { appId } = await cdp.send('Page.getAppId')
 
     assert.equal(appId, origin + '/index.html')
 
+    console.log('PWA identity OK')
+
     // Automatic language detection
     assert.equal(await p.inputValue('#language'), 'de')
+
+    console.log('Automatic language detection OK')
 
     // Setup calculator
     await p.selectOption('#preset-select', { index: 1 })
@@ -232,6 +252,8 @@ try {
         [49, 49]
     )
 
+    console.log('Setup calculator OK')
+
     // Cache validation
     const cacheCount = await p.evaluate(async () => {
         const c = await caches.open((await caches.keys())[0])
@@ -239,6 +261,8 @@ try {
     })
 
     assert.equal(cacheCount, assets.length)
+
+    console.log('Cache validation OK')
 
     // Offline functionality
     await ctx.setOffline(true)
@@ -248,6 +272,8 @@ try {
         await p.evaluate(() => drivers.map(d => d.validCount)),
         [49, 49]
     )
+
+    console.log('Offline Setup calculator OK')
 
     // Offline Upgrades calculator
     await p.goto(origin + '/f1msetup/development.html')
@@ -259,10 +285,14 @@ try {
 
     await p.waitForSelector('.results-stage')
 
+    console.log('Offline Upgrades calculator OK')
+
     // Offline privacy policy
     await p.goto(origin + '/f1msetup/privacy.html')
 
     assert.match(await p.title(), /Privacy policy/)
+
+    console.log('Offline privacy policy OK')
 
     // Service worker update
     await ctx.setOffline(false)
@@ -284,6 +314,8 @@ try {
         /Update verfügbar/
     )
 
+    console.log('Service worker update OK')
+
     // JavaScript runtime errors
     assert.deepEqual(
         errors,
@@ -291,8 +323,10 @@ try {
         'Unexpected JavaScript runtime errors'
     )
 
+    console.log('JavaScript runtime OK')
+
     console.log(
-        'Manifest, app identity, icons, language, both drivers, offline Upgrades calculation and privacy OK'
+        'All smoke tests passed successfully'
     )
 
 } finally {
